@@ -1,67 +1,32 @@
-# Base roadmap
+# StartSmart: Morning OS
 
-## Features
+Morning OS is a local Windows app that gets the computer ready for work each morning and reads out a short briefing in Lithuanian.
 
-- basic alarm
-- custom/user defined sounds
-- weather forecast integration (gismeteo) (dpiv)
-- google calendar integration
-- misc/general info reporting (battery level, ...) (just)
-- text-to-speech (to report selected data) (edg)
+**Status:** planning. There is no app code yet. The next step is the Task Scheduler test described in [the plan](docs/plan.md#next-step).
 
-Standard alarm:
-Good morning `name`, its `datetime` in `location`, your phone is `battery percent` charged.
-Today `expected weather conditions`, it feels like `weather right now`.
-Don't forget to `google calendar stuff`.
-Have a fucking wonderful day!
+## What it will do
 
-# Welcome to your Expo app 👋
+After you log in to Windows, Morning OS checks whether today is a working day. If it is, it will:
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+1. Connect the VPN.
+2. Wait for the remote PC to answer, then open it in fullscreen Remote Desktop.
+3. Prepare the day's music.
+4. Read a briefing aloud: date, calendar, weather and news.
 
-## Get started
+On days off it does not start the work environment.
 
-1. Install dependencies
+## Principles
 
-   ```bash
-   npm install
-   ```
+- It runs locally on Windows, with no paid services.
+- It uses no AI models or AI APIs while running. AI may help with development only.
+- One failing part, such as the weather service, does not stop the others. The exception is an enabled calendar used for the working-day check: if it cannot be read, the work environment does not start.
+- Personal settings and secrets stay out of this repository, which is public.
 
-2. Start the app
+## Documentation
 
-   ```bash
-    npx expo start
-   ```
+- [Plan](docs/plan.md): behaviour, structure, phases and open questions.
+- [Git workflow](docs/git-workflow.md): how changes are made, released and undone.
 
-In the output, you'll find options to open the app in a
+## Requirements
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Windows 11 and Python 3.11 or newer (64-bit). Setup instructions will be added with Phase 1.
